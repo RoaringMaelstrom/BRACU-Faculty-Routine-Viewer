@@ -19,5 +19,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["vite.config.ts", "tests", "src/types.ts", "src/lib/normalize.ts", "src/lib/search.ts"]
+  "include": ["vite.config.ts", "tests", "src/types.ts", "src/lib/normalize.ts", "src/lib/search.ts", "src/lib/group.ts", "src/lib/format.ts", "src/lib/theme.ts", "src/lib/url.ts"]
 }

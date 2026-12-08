@@ -44,13 +44,13 @@ test('matches by name, ignoring punctuation and case', () => {
   assert.ok(ids('radoan').includes('RAO'))
   assert.ok(ids('Mohammed Radoan').includes('RAO'))
   assert.ok(ids('mohammed  radoan').includes('RAO'))
-  assert.ok(ids('md. radoan').length >= 0)
 })
 
 test('no results for gibberish; people without routines are never found', () => {
   assert.deepEqual(ids('zzzzqqqq'), [])
-  assert.deepEqual(ids('Rasel'), []) // Md. Rasel Mia (RAS) has no routine
-  assert.deepEqual(ids('RAS').filter((i) => i === 'RAS'), [])
+  // "Rasel" matches Annajiat Alim Rasel (AAR, has a routine) but not Md. Rasel Mia (RAS, none).
+  assert.deepEqual(ids('Rasel'), ['AAR'])
+  assert.ok(!ids('RAS', 1000).includes('RAS'))
 })
 
 test('limit is respected', () => {

@@ -30,8 +30,14 @@ function rankOf(f: Faculty, q: string): Rank | null {
   return null
 }
 
+/** Case-insensitive lookup by initials. */
+export function findFacultyById(faculty: readonly Faculty[], id: string): Faculty | undefined {
+  const wanted = id.trim().toLowerCase()
+  return faculty.find((f) => f.id.toLowerCase() === wanted)
+}
+
 /** Ranked suggestions for a query: initials matches first, then names; ties alphabetical by initials. */
-export function searchFaculty(faculty: Faculty[], query: string, limit = 8): Faculty[] {
+export function searchFaculty(faculty: readonly Faculty[], query: string, limit = 8): Faculty[] {
   const q = clean(query)
   if (!q) return []
   const hits: { f: Faculty; rank: Rank }[] = []
